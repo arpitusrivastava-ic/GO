@@ -7,7 +7,7 @@ This is a **complete, production-ready Go project** demonstrating best practices
 ### What Was Created
 
 ✅ **Go Module System**
-- Module name: `github.com/arpitsrivastava/tutorial`
+- Module name: `github.com/arpitusrivastava-ic/GO`
 - Go version: 1.25.4
 - Managed with `go.mod` and `go.sum`
 
@@ -44,7 +44,7 @@ GO/
 
 **go.mod Structure:**
 ```
-module github.com/arpitsrivastava/tutorial      # Module name (unique identifier)
+module github.com/arpitusrivastava-ic/GO      # Module name (unique identifier)
 
 go 1.25.4                                         # Minimum Go version
 
@@ -269,7 +269,7 @@ require github.com/package v1        // Range: any 1.x.x
 ## Dependency Graph (Sample)
 
 ```
-github.com/arpitsrivastava/tutorial
+github.com/arpitusrivastava-ic/GO
 ├── github.com/gin-gonic/gin v1.11.0
 │   ├── github.com/bytedance/sonic v1.14.0
 │   ├── github.com/go-playground/validator/v10 v10.27.0

@@ -7,7 +7,7 @@ Location: /Users/arpitsrivastava/Documents/01_TUTORIAL/GO
 
 MODULE DEFINITION (go.mod)
 ==========================
-Module Name:  github.com/arpitsrivastava/tutorial
+Module Name:  github.com/arpitusrivastava-ic/GO
 Go Version:   1.25.4
 Status:       ✓ Verified (go mod verify: all modules verified)
 

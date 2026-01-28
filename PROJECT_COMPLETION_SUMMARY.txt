@@ -136,7 +136,7 @@ Day 3 (Ongoing):
 VERIFICATION CHECKLIST
 ======================
 
-✅ go.mod created (module name: github.com/arpitsrivastava/tutorial)
+✅ go.mod created (module name: github.com/arpitusrivastava-ic/GO)
 ✅ go.sum created (checksums for all 40+ modules)
 ✅ Dependencies downloaded (488 MB in ~/go/pkg/mod)
 ✅ go mod verify passed (all modules verified)

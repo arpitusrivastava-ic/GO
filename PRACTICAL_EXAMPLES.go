@@ -50,8 +50,8 @@ Command:
     $ go mod graph
 
 Output:
-    github.com/arpitsrivastava/tutorial github.com/gin-gonic/gin@v1.11.0
-    github.com/arpitsrivastava/tutorial github.com/joho/godotenv@v1.5.1
+    github.com/arpitusrivastava-ic/GO github.com/gin-gonic/gin@v1.11.0
+    github.com/arpitusrivastava-ic/GO github.com/joho/godotenv@v1.5.1
     github.com/gin-gonic/gin@v1.11.0 github.com/bytedance/sonic@v1.14.0
     ...
 

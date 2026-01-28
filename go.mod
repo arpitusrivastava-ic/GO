@@ -1,4 +1,4 @@
-module github.com/arpitsrivastava/tutorial
+module github.com/arpitusrivastava-ic/GO
 
 go 1.25.4
 

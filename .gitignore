@@ -1,0 +1,24 @@
+# Go build artifacts
+*.o
+*.a
+*.so
+.DS_Store
+
+# Go binaries
+bin/
+dist/
+
+# Environment files
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Modules cache
+go.sum
+go.mod.tidy

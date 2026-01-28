@@ -1,0 +1,303 @@
+GO MODULE COMMANDS REFERENCE
+============================
+
+INITIALIZATION & SETUP
+======================
+
+Initialize new module:
+  $ go mod init github.com/arpitsrivastava/tutorial
+  Creates go.mod file with module definition
+
+Download dependencies:
+  $ go mod download
+  Pre-populates cache from go.mod requirements
+
+Clean up dependencies:
+  $ go mod tidy
+  Removes unused dependencies, updates go.sum
+  (Run after adding/removing imports)
+
+VIEWING INFORMATION
+===================
+
+View module graph:
+  $ go mod graph
+  Shows all dependencies and their relationships
+
+List all modules:
+  $ go list -m all
+  Lists module and all dependencies with versions
+
+Explain why a package is needed:
+  $ go mod why github.com/bytedance/sonic
+  Shows dependency path for any module
+
+Check current Go version requirement:
+  $ go env GO111MODULE
+  Should be "on" for module mode
+
+VERIFICATION & SECURITY
+=======================
+
+Verify dependency integrity:
+  $ go mod verify
+  Checks go.sum against module cache
+
+Check for vulnerabilities:
+  $ go mod audit
+  Lists known security issues (Go 1.14+)
+
+DEPENDENCY MANAGEMENT
+====================
+
+Add specific dependency:
+  $ go get github.com/sirupsen/logrus
+  Adds to go.mod and go.sum
+
+Update specific package:
+  $ go get -u github.com/gin-gonic/gin
+  Updates to latest version
+
+Update all dependencies:
+  $ go get -u ./...
+  Updates all direct and indirect dependencies
+
+Get specific version:
+  $ go get github.com/package@v1.2.3
+  Pins exact version
+
+Get latest patch:
+  $ go get github.com/package@v1.2
+  Gets latest v1.2.x
+
+Get development version:
+  $ go get github.com/package@main
+  Gets latest from main branch
+
+Remove dependency:
+  Delete import from code, then:
+  $ go mod tidy
+
+CACHE MANAGEMENT
+================
+
+View cache location:
+  $ go env GOMODCACHE
+  Shows path to module cache
+
+View cache size:
+  $ du -sh ~/go/pkg/mod
+  Shows total cache size
+
+Force download all modules:
+  $ go mod download
+  Ensures all dependencies are cached
+
+Clear entire cache:
+  $ go clean -modcache
+  Removes all cached modules (safe to do)
+
+Rebuild after cache clear:
+  $ go mod download
+  Re-downloads all dependencies
+
+BUILD & RUN
+===========
+
+Run directly:
+  $ go run main.go
+  Executes without building binary
+
+Build binary:
+  $ go build
+  Creates executable in current directory
+
+Build with output name:
+  $ go build -o bin/tutorial main.go
+  Saves binary to bin/tutorial
+
+Build for Linux:
+  $ GOOS=linux GOARCH=amd64 go build -o bin/app-linux main.go
+
+Build for macOS Intel:
+  $ GOOS=darwin GOARCH=amd64 go build -o bin/app-mac-intel main.go
+
+Build for macOS Apple Silicon:
+  $ GOOS=darwin GOARCH=arm64 go build -o bin/app-mac-arm64 main.go
+
+Build for Windows:
+  $ GOOS=windows GOARCH=amd64 go build -o bin/app.exe main.go
+
+TESTING
+=======
+
+Run all tests:
+  $ go test ./...
+  Executes all test files
+
+Run specific test:
+  $ go test ./path/to/package
+  Tests specific package
+
+Run with verbose output:
+  $ go test -v ./...
+  Shows test results in detail
+
+Run with coverage:
+  $ go test -cover ./...
+  Shows code coverage percentage
+
+ADVANCED COMMANDS
+=================
+
+View dependency graph in detail:
+  $ go mod graph | grep github.com/gin-gonic/gin
+  Shows only Gin-related dependencies
+
+Check module versions available:
+  $ go list -m -versions github.com/gin-gonic/gin
+  Lists all available versions
+
+Remove unused dependencies:
+  $ go mod tidy
+  Cleans up unused entries
+
+Vendor dependencies:
+  $ go mod vendor
+  Copies all dependencies into vendor/ directory
+
+Edit go.mod manually:
+  $ go mod edit -require=github.com/package@v1.2.3
+  Programmatically edit go.mod
+
+WORKFLOW EXAMPLES
+=================
+
+Adding a new library:
+  1. Add import to .go file
+  2. $ go get github.com/user/package
+  3. $ go mod tidy
+  4. Start using the package
+
+Updating to newer version:
+  1. $ go get -u github.com/user/package
+  2. $ go mod tidy
+  3. Run tests: go test ./...
+
+Removing unused dependency:
+  1. Remove import from all .go files
+  2. $ go mod tidy
+  3. Verify: go list -m all
+
+Syncing team dependencies:
+  1. Clone repository (go.mod and go.sum included)
+  2. $ go mod download
+  3. $ go mod verify
+  4. $ go build ./...
+
+CI/CD Pipeline steps:
+  1. $ go mod download        # Download dependencies
+  2. $ go mod verify           # Verify integrity
+  3. $ go test ./...           # Run tests
+  4. $ go build ./...          # Build
+  5. $ go mod audit            # Check security
+
+COMMON ISSUES & FIXES
+====================
+
+Issue: "cannot find module"
+Fix: $ go get github.com/user/package
+
+Issue: "hash mismatch in go.sum"
+Fix: $ go clean -modcache && go mod download
+
+Issue: "go.mod has been edited by another tool"
+Fix: $ go mod tidy
+
+Issue: "no matching versions"
+Fix: $ go list -m -versions github.com/package
+
+Issue: "version does not exist"
+Fix: Check available versions with go list -m -versions
+
+Issue: Package not found in imports
+Fix: Run go mod tidy to download missing modules
+
+ENVIRONMENT VARIABLES
+====================
+
+GO111MODULE:
+  on       - Enable module mode (default in Go 1.16+)
+  off      - Disable module mode
+  auto     - Auto-detect based on go.mod presence
+
+GOMODCACHE:
+  Location of module cache (usually ~/go/pkg/mod)
+
+GOPROXY:
+  URL to Go module proxy (default: https://proxy.golang.org)
+
+GOSUMDB:
+  Checksum database for verification
+
+PROJECT STATISTICS
+==================
+
+Current Project:
+  • Module: github.com/arpitsrivastava/tutorial
+  • Direct dependencies: 2
+  • Total dependencies: 40+
+  • go.mod lines: 42
+  • go.sum lines: 90
+  • Total code/docs: 1221 lines
+
+Dependency List:
+  Direct:
+    - github.com/gin-gonic/gin v1.11.0
+    - github.com/joho/godotenv v1.5.1
+  
+  Indirect (examples):
+    - github.com/bytedance/sonic v1.14.0
+    - github.com/go-playground/validator/v10 v10.27.0
+    - (30+ more indirect dependencies)
+
+SEMANTIC VERSIONING REFERENCE
+==============================
+
+Version Format: v{MAJOR}.{MINOR}.{PATCH}
+
+Examples:
+  v0.0.1    - Initial development (unstable)
+  v0.1.0    - Pre-release features
+  v0.2.3    - Pre-release fixes
+  v1.0.0    - First stable release
+  v1.2.0    - New features (backward compatible)
+  v1.2.3    - Bug fixes (backward compatible)
+  v2.0.0    - Breaking changes (major version bump)
+
+Compatibility Rules:
+  v0.x.x    - Different v0.x.y versions NOT compatible
+  v1+.x.x   - Different v1.x.y versions ARE compatible
+  v1.2.x    - Different v1.2.x versions ARE compatible
+
+Version Constraints in go.mod:
+  require github.com/pkg v1.2.3      - Exact version only
+  require github.com/pkg v1.2        - Latest 1.2.x
+  require github.com/pkg v1          - Latest 1.x.x
+
+TIPS & BEST PRACTICES
+====================
+
+✓ Always run "go mod tidy" after changes
+✓ Commit go.mod and go.sum to version control
+✓ Use "go mod verify" before deploying
+✓ Update dependencies regularly with "go get -u"
+✓ Check vulnerabilities with "go mod audit"
+✓ Review indirect dependencies with "go mod graph"
+✓ Use exact versions for production releases
+✓ Clear cache if you encounter issues
+✓ Never manually edit go.mod (use go commands)
+✓ Keep dependencies minimal and up-to-date
+
+This project includes 1221 lines of code, documentation,
+and examples covering all aspects of Go module management!
